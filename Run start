@@ -1,0 +1,53 @@
+-- check game 
+if game.PlaceId ==> 12996550309 then
+    local CurrentVersion = "Script - RunStar Simulator v1"
+
+    -- Call the library
+    local Mercury = loadstring(game:HttpGet("https://raw.githubusercontent.com/deeeity/mercury-lib/master/src.lua"))()
+
+    -- Main Frame
+    local GUI = Mercury:Create{
+    Name = "CurrentVersion",
+    Size = UDim2.fromOffset(600, 400),
+    Theme = Mercury.Themes.Dark,
+    Link = "https://github.com/deeeity/mercury-lib"
+}
+
+    -- Local Var
+    local isFarmingWins = false
+
+    -- FarmTab Creation
+    local FarmTab = GUI:Tab{
+        Name = "Auto Farm",
+        icon = "rbxassetid://14036361048"
+    }
+
+FarmTab:Toggle{
+	Name = "Inf Wins",
+	StartingState = false,
+	Description = "World 1",
+	Callback = function(state) end
+    isFarmingWins = state
+    while isFarmingWins do
+    game:GetService("ReplicatedStorage"):WaitForChild("Remotes"):WaitForChild("Race"):WaitForChild("RacePrepare"):InvokeServer()
+    wait()
+    game:GetService("ReplicatedStorage"):WaitForChild("Remotes"):WaitForChild("Race"):WaitForChild("RaceStart"):FireServer()
+    wait()
+    local args = {
+	1
+}
+game:GetService("ReplicatedStorage"):WaitForChild("Remotes"):WaitForChild("Race"):WaitForChild("RaceEnd"):InvokeServer(unpack(args))
+     wait()
+         local args = {
+	[1] = true
+    [2] = 1,
+    [3] = 1
+}
+    game:GetService("ReplicatedStorage"):WaitForChild("Remotes"):WaitForChild("Race"):WaitForChild("RaceEnd")
+    wait()
+    end
+}
+
+
+
+else
